@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopEase Navbar</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: "Times New Roman", serif;
+    background: white;
+  }
+
+  /* Mobile-first styles */
+  .navbar {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #222;
+    color: white;
+    padding: 0.8rem 1rem;
+  }
+
+  .navbar a {
+    color: white;
+    text-decoration: none;
+  }
+
+  .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+  }
+
+  .actions a {
+    display: inline-block;
+    margin-left: 1rem;
+    font-weight: bold;
+  }
+
+  #menu-toggle {
+    display: none;
+  }
+
+  .hamburger {
+    font-size: 1.8rem;
+    cursor: pointer;
+  }
+
+  .menu {
+    display: none;
+    order: 4;
+    width: 100%;
+    list-style: none;
+    text-align: center;
+    background-color: #333;
+    margin-top: 0.5rem;
+  }
+
+  .menu a {
+    display: block;
+    padding: 0.7rem 1rem;
+  }
+
+  #menu-toggle:checked ~ .menu {
+    display: block;
+  }
+
+  main {
+    padding: 1rem;
+  }
+
+  .featured-card {
+    max-width: 280px;
+    margin-top: 1rem;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .featured-card svg {
+    width: 180px;
+    height: 135px;
+    background-color: #e8f0eb;
+    border-radius: 4px;
+    padding: 6px;
+  }
+
+  .featured-card h3 {
+    margin-top: 8px;
+  }
+
+  .featured-card .price {
+    color: #198754;
+    font-weight: bold;
+    margin-top: 4px;
+  }
+
+  /* Tablet and desktop */
+  @media (min-width: 769px) {
+    .hamburger {
+      display: none;
+    }
+
+    .menu {
+      display: flex;
+      justify-content: center;
+      order: 0;
+      width: auto;
+      background: none;
+      margin-top: 0;
+    }
+
+    #menu-toggle:checked ~ .menu {
+      display: flex;
+    }
+  }
+</style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="#" class="logo">ShopEase</a>
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="hamburger">&#9776;</label>
+    <ul class="menu">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Products</a></li>
+      <li><a href="#">Categories</a></li>
+      <li><a href="#">Deals</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+    <div class="actions">
+      <a href="#">Cart &#128722;</a>
+      <a href="#">Login</a>
+    </div>
+  </nav>
+
+  <main>
+    <h2>Welcome to ShopEase!</h2>
+    <p>Your one-stop destination for all shopping needs.</p>
+
+    <div class="featured-card">
+      <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" aria-label="Classic Cotton T-Shirt">
+        <path d="M65 12 L35 5 L10 30 L30 55 L43 45 L43 145 L157 145 L157 45 L170 55 L190 30 L165 5 L135 12 Q100 35 65 12 Z" fill="#176b52" />
+      </svg>
+      <h3>Classic Cotton T-Shirt</h3>
+      <p>Soft, breathable cotton. Regular fit.</p>
+      <p class="price">&#8377;799</p>
+    </div>
+  </main>
+</body>
+</html>
